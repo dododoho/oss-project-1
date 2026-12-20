@@ -95,6 +95,9 @@ class Game:
 
     # ---------------- 갱신 ----------------
     def try_shoot(self):
+        if self.game_over:
+            return
+
         now = pygame.time.get_ticks()
         if now < self.next_shot_ms:
             return
