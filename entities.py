@@ -9,6 +9,7 @@ from settings import (
     PLAYER_FRAME, BULLET_FRAME, ENEMY_FRAMES,
     BACKGROUND_IMAGE, CLOUDS_IMAGE, BACKGROUND_SCALE, BACKGROUND_SPEED, CLOUDS_SPEED,
     PLAYER_SPEED, BULLET_SPEED, ENEMY_SPEED_MIN, ENEMY_SPEED_MAX,
+    WEAPON_ITEM_SPEED,
 )
 
 _image_cache = {}
@@ -98,7 +99,7 @@ class WeaponItem(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(center=center)
 
     def update(self):
-        self.rect.y += BACKGROUND_SPEED
+        self.rect.y += WEAPON_ITEM_SPEED
         if self.rect.top >= HEIGHT:
             self.kill()
 
